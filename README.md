@@ -1,11 +1,12 @@
 # Budget Office of the Federation - Enterprise LAN Infrastructure
 
-![Networking](https://img.shields.io/badge/Networking-Enterprise_LAN-blue)
-![Switching](https://img.shields.io/badge/Technology-Routing_and_Switching-green)
-![Infrastructure](https://img.shields.io/badge/Infrastructure-Structured_Cabling-orange)
-![Project](https://img.shields.io/badge/Original_Project-2018--2019-blue)
-![Documentation](https://img.shields.io/badge/Documentation-2026-green)
-![Validation](https://img.shields.io/badge/Reference_Validation-Pending-yellow)
+![Cisco](https://img.shields.io/badge/Vendor-Cisco-blue)
+![Firewall](https://img.shields.io/badge/Firewall-ASA_5510-red)
+![Switching](https://img.shields.io/badge/Switching-Catalyst_2960-blue)
+![Wireless](https://img.shields.io/badge/Wireless-Cisco_AP-green)
+![Cabling](https://img.shields.io/badge/Cabling-Cat6e-orange)
+![Project](https://img.shields.io/badge/Project-2018--2019-blue)
+![Validation](https://img.shields.io/badge/Lab_Validation-Pending-yellow)
 
 ## 1. Project Overview
 
@@ -14,12 +15,12 @@ This repository documents an enterprise Local Area Network
 for the Budget Office of the Federation, Nigeria, through
 Heritage Worldwide Synergy Ltd between 2018 and 2019.
 
-The project focused on implementing and upgrading enterprise
-network infrastructure to support organisational connectivity
-and reliable communication.
+The project involved Cisco enterprise networking equipment,
+firewall infrastructure, VLAN segmentation, wireless access
+points and Cat6e structured cabling.
 
-This repository presents reconstructed technical reference
-materials based on the original commercial engineering project.
+This repository presents a reconstructed technical reference
+design based on the original commercial engineering project.
 
 ## 2. Project Information
 
@@ -31,318 +32,327 @@ materials based on the original commercial engineering project.
 | Original Project Period | 2018-2019 |
 | Portfolio Documentation | 2026 |
 | Project Type | Enterprise LAN Infrastructure |
-| Reference Architecture | Hierarchical Network Design |
-| Engineering Focus | Network Infrastructure Implementation |
+| Firewall | Cisco ASA 5510 |
+| Switching | Cisco Catalyst 2960 |
+| Wireless | Cisco Access Points |
+| Wireless Controller | Not Used |
+| Structured Cabling | Cat6e, as originally designated |
+| Network Segmentation | VLAN-based |
 
 ## 3. Project Objectives
 
 - Implement reliable enterprise LAN infrastructure.
 - Improve organisational network connectivity.
-- Support efficient access to network resources.
+- Establish secure network segmentation.
+- Support wired and wireless connectivity.
+- Implement enterprise firewall infrastructure.
 - Improve physical network infrastructure.
-- Provide a scalable network architecture.
+- Support scalable network expansion.
 - Improve network maintainability.
-- Support secure network communication.
-- Reduce infrastructure-related connectivity issues.
 
 ## 4. Reference Network Architecture
 
 ```mermaid
 flowchart TD
     ISP["Internet Service Provider"]
-    FW["Enterprise Router / Firewall"]
-    CORE["Layer 3 Core Switch"]
+    ASA["Cisco ASA 5510 Firewall"]
+    CORE["Cisco Catalyst 2960 Central Switch"]
 
-    ISP --> FW
-    FW --> CORE
+    ISP --> ASA
+    ASA -->|802.1Q Trunk| CORE
 
-    CORE --> SW1["Access Switch 1"]
-    CORE --> SW2["Access Switch 2"]
-    CORE --> SW3["Access Switch 3"]
-    CORE --> SRV["Server Network"]
+    CORE -->|Trunk| SW1["Cisco 2960 Access Switch 1"]
+    CORE -->|Trunk| SW2["Cisco 2960 Access Switch 2"]
+    CORE -->|Trunk| SW3["Cisco 2960 Access Switch 3"]
 
-    SW1 --> ADM["Administration VLAN"]
-    SW2 --> FIN["Finance VLAN"]
-    SW3 --> OPS["Operations VLAN"]
-    SW3 --> AP["Wireless Access Point"]
-    AP --> WLAN["Wireless Clients"]
+    SW1 --> ADM["Administration VLAN 10"]
+    SW2 --> FIN["Finance VLAN 20"]
+    SW3 --> OPS["Operations VLAN 30"]
+    SW3 --> AP["Cisco Standalone Access Point"]
+    AP --> WLAN["Wireless VLAN 50"]
+
+    CORE --> MGMT["Management VLAN 99"]
 ```
 
-The architecture is a reconstructed enterprise reference
-design rather than the original production network diagram.
+The equipment types reflect the original project.
 
-Department names, equipment quantities, server infrastructure
-and wireless connectivity are illustrative.
+Device quantities, departmental names, interface assignments,
+gateway placement and logical topology are reconstructed
+reference examples.
 
-## 5. Reference VLAN and IP Addressing Scheme
+## 5. Confirmed Equipment Register
+
+| Equipment | Manufacturer / Model | Purpose |
+|---|---|---|
+| Firewall | Cisco ASA 5510 | Network security |
+| Network Switches | Cisco Catalyst 2960 | Enterprise LAN switching |
+| Wireless Access Points | Cisco | Wireless connectivity |
+| Structured Cabling | Cat6e | Physical network connectivity |
+
+No wireless LAN controller was used.
+
+Exact access point models, switch variants, software versions
+and equipment quantities have not been confirmed.
+
+Cat6e is recorded as the original commercial cable designation,
+not as a formal TIA cable certification.
+
+## 6. Reference VLAN and IP Addressing Scheme
 
 | VLAN | Name | Subnet | Gateway |
 |---|---|---|---|
 | 10 | Administration | 10.60.10.0/24 | 10.60.10.1 |
 | 20 | Finance | 10.60.20.0/24 | 10.60.20.1 |
 | 30 | Operations | 10.60.30.0/24 | 10.60.30.1 |
-| 40 | Servers | 10.60.40.0/24 | 10.60.40.1 |
 | 50 | Corporate Wireless | 10.60.50.0/24 | 10.60.50.1 |
-| 60 | Guest Wireless | 10.60.60.0/24 | 10.60.60.1 |
 | 99 | Network Management | 10.60.99.0/24 | 10.60.99.1 |
 | 999 | Unused Ports | Not Routed | None |
 
-### Reference Transit Network
+### Reference WAN Addressing
 
-| Device | Interface Address |
+| Device | Address |
 |---|---|
-| Edge Router | 10.60.254.1/30 |
-| Core Switch | 10.60.254.2/30 |
-
-### Reference WAN Network
-
-| Item | Address |
-|---|---|
-| Edge Router WAN | 203.0.113.2/30 |
+| Cisco ASA Outside Interface | 203.0.113.2/30 |
 | ISP Gateway | 203.0.113.1 |
 
-All addresses are illustrative and do not represent
-the original government production network.
+All IP addresses and VLAN identifiers are illustrative.
 
-The WAN addresses are reserved for documentation
-and simulated network environments.
+The WAN addresses are reserved for documentation purposes.
 
-## 6. Reference Technologies
+## 7. Cisco ASA 5510 Firewall
 
-### Enterprise Routing
+The reconstructed firewall design demonstrates:
 
-- Cisco IOS routing.
-- IPv4 addressing and subnetting.
-- Static routing.
+- Inside and outside security interfaces.
+- IEEE 802.1Q VLAN subinterfaces.
+- Network Address Translation (NAT).
+- Port Address Translation (PAT).
+- Stateful firewall inspection.
+- Access Control Lists (ACLs).
 - Default routing.
-- Inter-VLAN routing.
-- Network Address Translation.
-- DHCP services.
+- Inter-VLAN security policies.
+- Secure administrative access.
+- Network connectivity troubleshooting.
 
-### Enterprise Switching
+The ASA is used as the VLAN gateway in this reference
+design, while the Catalyst 2960 switches operate at Layer 2.
 
-- Layer 2 and Layer 3 switching.
-- VLAN segmentation.
+Configuration syntax will depend on the ASA software version.
+
+## 8. Cisco Catalyst 2960 Switching
+
+The reference switching infrastructure demonstrates:
+
+- Layer 2 Ethernet switching.
+- VLAN creation and assignment.
 - IEEE 802.1Q trunking.
-- Rapid Spanning Tree.
-- Port security.
+- Access port configuration.
+- Rapid Per-VLAN Spanning Tree.
 - BPDU Guard.
-- Switch Virtual Interfaces.
-
-### Network Security
-
-- Access control lists.
+- PortFast.
+- Switch port security.
+- Management VLAN configuration.
 - SSH device administration.
-- Management VLAN isolation.
-- Guest network isolation.
-- Unused switch port protection.
-- Secure device management.
+- Unused interface protection.
+- MAC address table verification.
 
-### Physical Infrastructure
+## 9. Cisco Wireless Infrastructure
 
-- Structured Ethernet cabling.
-- Network racks and cabinets.
-- Patch panels.
-- RJ45 data outlets.
+The original project used Cisco wireless access points
+without a dedicated wireless LAN controller.
+
+The reconstructed wireless design assumes standalone
+autonomous access point operation.
+
+Reference configuration includes:
+
+- Wireless SSID configuration.
+- WPA2-AES wireless security.
+- Wireless VLAN integration.
+- Ethernet uplink configuration.
+- Access point management.
+- Wireless connectivity verification.
+- Wireless troubleshooting.
+
+Exact access point models and firmware remain unconfirmed.
+
+## 10. Cat6e Structured Cabling
+
+The physical network infrastructure included cabling
+identified commercially as Cat6e.
+
+Reference implementation documentation covers:
+
+- Cable route planning.
+- Ethernet cable installation.
+- RJ45 termination.
+- Patch panel termination.
+- Network cabinet organisation.
+- Cable labelling.
 - Cable management.
-- Network equipment installation.
+- Continuity and wiremap testing.
+- Ethernet connectivity verification.
 
-### Wireless Infrastructure
+Original cable certification records are not reproduced.
 
-- Corporate wireless connectivity.
-- Guest wireless connectivity.
-- VLAN-based wireless segmentation.
-- Wireless access point integration.
-
-These technologies describe the reconstructed reference
-design and are not a verified historical equipment inventory.
-
-## 7. Engineering Responsibilities
+## 11. Engineering Responsibilities
 
 As Lead Network Engineer, my responsibilities included:
 
 - Enterprise LAN infrastructure planning.
-- Network infrastructure implementation.
-- Physical network infrastructure upgrades.
+- Network infrastructure implementation and upgrades.
+- Cisco networking equipment installation.
+- Firewall and network integration.
+- VLAN-based network segmentation.
+- Wireless access point integration.
+- Structured cabling implementation.
 - Network connectivity troubleshooting.
-- Technical installation and support.
-- Infrastructure implementation coordination.
+- Technical implementation coordination.
 
-## 8. Reference Equipment Register
+## 12. Network Security Design
 
-| Device | Reference Platform | Quantity |
-|---|---|---|
-| Edge Router | Cisco IOS Router | 1 |
-| Core Switch | Cisco Layer 3 Switch | 1 |
-| Access Switches | Cisco Layer 2 Switches | 3 |
-| Wireless Access Point | VLAN-capable AP | 1 |
-| Server Network | Reference Server Segment | 1 |
-| Patch Panels | Structured Cabling | As Required |
-| Network Racks | Enterprise Network Cabinets | As Required |
+The reconstructed security architecture includes:
 
-The equipment register is illustrative.
-
-Original equipment manufacturers, models and quantities
-have not been confirmed.
-
-## 9. Network Security Architecture
-
-The reference network design incorporates:
-
-- Departmental VLAN segmentation.
-- Restricted guest network access.
-- Dedicated management VLAN.
+- Stateful perimeter firewall protection.
+- VLAN-based network segmentation.
 - Controlled inter-VLAN communication.
-- SSH-based device management.
-- Access control policies.
-- Spanning Tree protection.
+- Restricted management access.
+- Secure SSH administration.
+- Wireless authentication.
 - Switch port security.
-- Disabled unused interfaces.
-- Secure administrative authentication.
+- Disabled unused switch interfaces.
+- Spanning Tree protection.
 
-Security policies must be validated before deployment.
+Security policies require laboratory validation before use.
 
-## 10. Reference Implementation Methodology
+## 13. Reference Implementation Methodology
 
-### Phase 1 - Site Assessment
+### Phase 1 - Infrastructure Assessment
 
-- Inspect existing infrastructure.
-- Identify network connectivity requirements.
-- Assess network cabinets and cable routes.
-- Review existing equipment.
-- Identify implementation risks.
+- Review existing network infrastructure.
+- Identify connectivity requirements.
+- Inspect network equipment and cable routes.
+- Establish implementation requirements.
 
-### Phase 2 - Network Design
+### Phase 2 - Physical Infrastructure
 
-- Develop logical network architecture.
-- Prepare VLAN and IP addressing schemes.
-- Design network segmentation.
-- Identify routing requirements.
-- Establish management access policies.
-
-### Phase 3 - Physical Implementation
-
-- Install network infrastructure.
-- Organise network racks.
 - Install structured cabling.
-- Terminate and label network connections.
-- Connect network equipment.
+- Organise network cabinets.
+- Terminate network connections.
+- Install network switches and access points.
+- Label network connections.
 
-### Phase 4 - Device Configuration
+### Phase 3 - Firewall Implementation
 
-- Configure routing and switching.
-- Create VLANs and trunk links.
-- Configure inter-VLAN routing.
-- Configure DHCP services.
-- Implement access control policies.
-- Configure secure device management.
+- Configure ASA network interfaces.
+- Configure VLAN subinterfaces.
+- Implement routing and NAT.
+- Configure network security policies.
 
-### Phase 5 - Testing and Validation
+### Phase 4 - Switching Implementation
+
+- Create VLANs.
+- Configure access interfaces.
+- Configure trunk interfaces.
+- Implement Layer 2 security.
+- Configure switch management.
+
+### Phase 5 - Wireless Implementation
+
+- Install Cisco access points.
+- Configure wireless network access.
+- Integrate wireless connectivity with the LAN.
+- Verify wireless client connectivity.
+
+### Phase 6 - Testing and Handover
 
 - Verify physical connectivity.
 - Verify VLAN membership.
-- Test inter-VLAN routing.
-- Verify DHCP address allocation.
-- Test internet connectivity.
-- Validate security restrictions.
-- Review network performance.
+- Test network routing.
+- Test firewall policies.
+- Verify wireless connectivity.
+- Document configurations.
+- Prepare technical handover records.
 
-### Phase 6 - Technical Handover
-
-- Prepare network documentation.
-- Record device configurations.
-- Prepare infrastructure schedules.
-- Document verification results.
-- Provide maintenance recommendations.
-
-These phases describe a reconstructed implementation
+These phases represent a reconstructed implementation
 methodology rather than reproduced historical records.
 
-## 11. Consolidated Network Configuration
+## 14. Consolidated Network Configuration
 
 [Complete Network Configuration](complete-network-configuration.cfg)
 
 All reference device configurations are consolidated
-into one file.
+into one file, including:
 
-The file will include:
+- Cisco ASA 5510 firewall.
+- Cisco Catalyst 2960 central switch.
+- Cisco Catalyst 2960 access switches.
+- VLAN and trunk configuration.
+- Firewall ACLs and NAT.
+- Standalone Cisco access point reference.
+- DHCP and IP addressing.
+- Network management security.
+- Verification and troubleshooting commands.
 
-- Enterprise edge router configuration.
-- Layer 3 core switch configuration.
-- Three access switch configurations.
-- VLAN creation and assignment.
-- Inter-VLAN routing.
-- IEEE 802.1Q trunk configuration.
-- DHCP configuration.
-- Network Address Translation.
-- Static routing.
-- Access control lists.
-- Guest network isolation.
-- SSH management.
-- Spanning Tree protection.
-- Switch port security.
-- Wireless integration reference.
-- Verification commands.
+Each device configuration must be applied separately.
 
-Each device section must be applied separately.
+Do not apply the entire consolidated file to one device.
 
-The entire consolidated file must not be applied
-to a single network device.
-
-## 12. Technical Documentation
+## 15. Technical Documentation
 
 [Technical Documentation](technical-documentation.md)
 
-The consolidated technical documentation will cover:
+The technical documentation covers:
 
 - Enterprise LAN architecture.
+- Cisco ASA firewall operations.
+- Cisco Catalyst 2960 switching.
 - VLAN and subnet design.
-- Routing and switching principles.
-- Structured cabling implementation.
-- DHCP and NAT operations.
-- Network security.
-- Wireless infrastructure.
+- Firewall routing and security.
+- Wireless access point integration.
+- Structured cabling.
 - Network troubleshooting.
 - Infrastructure testing.
 - Quality assurance.
-- Change management.
 - Technical handover.
 
-## 13. Technical Skills Demonstrated
+## 16. Technical Skills Demonstrated
 
-- Enterprise network infrastructure.
-- LAN architecture and implementation.
-- Cisco routing and switching reference design.
-- IPv4 subnetting.
+- Enterprise network engineering.
+- Cisco ASA firewall configuration.
+- Cisco Catalyst switching.
 - VLAN segmentation.
-- Inter-VLAN routing.
+- IPv4 addressing and subnetting.
+- IEEE 802.1Q trunking.
 - Network security.
+- NAT and PAT.
+- Wireless network integration.
 - Structured cabling.
 - Network troubleshooting.
 - Technical documentation.
-- Infrastructure implementation planning.
 
-## 14. Modernisation Recommendations
+## 17. Modernisation Recommendations
 
-Future enterprise infrastructure improvements may include:
+The Cisco ASA 5510 is a legacy firewall platform.
 
-- Cisco Catalyst 9000 series switching.
-- Next-generation firewall integration.
-- Software-Defined Networking.
+Modern infrastructure improvements may include:
+
+- Supported next-generation firewall platforms.
+- Cisco Catalyst 9000 series switches.
+- Wi-Fi 6 or Wi-Fi 7 infrastructure.
+- Centralised wireless management.
 - Network Access Control.
 - IEEE 802.1X authentication.
-- Wi-Fi 6 and Wi-Fi 7.
-- Fibre-optic backbone infrastructure.
-- Redundant core switching.
-- High-availability internet connectivity.
+- Fibre-optic backbone connectivity.
+- Redundant network architecture.
 - Centralised network monitoring.
 - SNMPv3 and secure logging.
-- Zero Trust network architecture.
+- Zero Trust network security.
 
-These are modern recommendations and do not represent
-the original 2018-2019 implementation.
+These recommendations do not represent the original
+2018-2019 implementation.
 
-## 15. Repository Structure
+## 18. Repository Structure
 
 ```text
 budget-office-enterprise-lan-infrastructure/
@@ -353,13 +363,11 @@ budget-office-enterprise-lan-infrastructure/
 |-- technical-documentation.md
 ```
 
-All device configurations are consolidated into one
-file to simplify technical review and maintenance.
-
-## 16. Portfolio Development Status
+## 19. Portfolio Development Status
 
 - [x] Repository creation
 - [x] Project overview
+- [x] Confirmed equipment identification
 - [x] Reference network architecture
 - [x] Reference VLAN and IP addressing scheme
 - [ ] Consolidated network configuration
@@ -367,29 +375,34 @@ file to simplify technical review and maintenance.
 - [ ] Final technical review
 - [ ] Laboratory validation
 
-## 17. Documentation Disclaimer
+## 20. Documentation Disclaimer
 
-The original commercial engineering project was
-undertaken between 2018 and 2019.
+The original commercial engineering project was undertaken
+between 2018 and 2019.
 
-This repository was created in 2026 to document
-professional engineering experience.
+This repository was created in 2026 to document professional
+network engineering experience.
 
-The network architecture, IP addresses, VLANs,
-equipment models and configuration examples are
+The Cisco ASA 5510, Cisco Catalyst 2960 switches, Cisco
+wireless access points, VLAN implementation and Cat6e
+cabling are based on the original project.
+
+IP addresses, VLAN identifiers, device quantities,
+interface assignments and configuration examples are
 reconstructed reference materials.
 
 No confidential government information, production
 credentials or restricted infrastructure records
 are included.
 
-This repository is an independent professional
-portfolio and is not an official government publication.
+This is an independent professional portfolio and
+not an official government publication.
 
-Laboratory validation of the reconstructed network
-configurations remains pending.
+The reconstructed configurations have not yet been
+laboratory validated and are not intended for direct
+production deployment.
 
-## 18. Author
+## 21. Author
 
 **Rotiba Oluwafemi David**
 
@@ -405,7 +418,8 @@ Ulster University, United Kingdom
 
 - Enterprise Network Infrastructure
 - Cisco Routing and Switching
-- Network Security
+- Enterprise Firewall Security
+- Wireless Networking
 - Data Centre Infrastructure
 - Structured Cabling
 - Cloud Infrastructure
